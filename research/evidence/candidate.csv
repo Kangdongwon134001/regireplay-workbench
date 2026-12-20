@@ -1,0 +1,6 @@
+name,address,type,access,unit,description
+humidity,0,uint16,ro,%,scale=0.1; byte=AB; word=high
+temperature,10,int16,ro,°C,scale=0.1; byte=AB; word=high
+pressure,2,uint16,ro,bar,scale=0.1; byte=AB; word=high
+flow,4,float32,ro,L/min,scale=1; byte=AB; word=low
+level,6,uint16,ro,%,scale=0.1; byte=AB; word=high

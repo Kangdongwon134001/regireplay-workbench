@@ -1,0 +1,17 @@
+{
+  "baseline_validate": {
+    "exit": 0,
+    "stdout": "ok: 4 registers, no problems found\n",
+    "stderr": ""
+  },
+  "candidate_validate": {
+    "exit": 0,
+    "stdout": "ok: 5 registers, no problems found\n",
+    "stderr": ""
+  },
+  "diff": {
+    "exit": 1,
+    "stdout": "{\n  \"identical\": false,\n  \"added\": [\n    {\n      \"name\": \"humidity\",\n      \"address\": 0,\n      \"type\": \"uint16\",\n      \"access\": \"ro\",\n      \"unit\": \"%\",\n      \"description\": \"scale=0.1; byte=AB; word=high\",\n      \"width\": 1\n    }\n  ],\n  \"removed\": [],\n  \"changed\": [\n    {\n      \"name\": \"temperature\",\n      \"before\": {\n        \"name\": \"temperature\",\n        \"address\": 0,\n        \"type\": \"int16\",\n        \"access\": \"ro\",\n        \"unit\": \"��C\",\n        \"description\": \"scale=0.1; byte=AB; word=high\",\n        \"width\": 1\n      },\n      \"after\": {\n        \"name\": \"temperature\",\n        \"address\": 10,\n        \"type\": \"int16\",\n        \"access\": \"ro\",\n        \"unit\": \"��C\",\n        \"description\": \"scale=0.1; byte=AB; word=high\",\n        \"width\": 1\n      },\n      \"changes\": [\n        \"address: 0 -> 10\"\n      ]\n    },\n    {\n      \"name\": \"pressure\",\n      \"before\": {\n        \"name\": \"pressure\",\n        \"address\": 2,\n        \"type\": \"uint16\",\n        \"access\": \"ro\",\n        \"unit\": \"bar\",\n        \"description\": \"scale=0.01; byte=AB; word=high\",\n        \"width\": 1\n      },\n      \"after\": {\n        \"name\": \"pressure\",\n        \"address\": 2,\n        \"type\": \"uint16\",\n        \"access\": \"ro\",\n        \"unit\": \"bar\",\n        \"description\": \"scale=0.1; byte=AB; word=high\",\n        \"width\": 1\n      },\n      \"changes\": [\n        \"description: scale=0.01; byte=AB; word=high -> scale=0.1; byte=AB; word=high\"\n      ]\n    },\n    {\n      \"name\": \"flow\",\n      \"before\": {\n        \"name\": \"flow\",\n        \"address\": 4,\n        \"type\": \"float32\",\n        \"access\": \"ro\",\n        \"unit\": \"L/min\",\n        \"description\": \"scale=1; byte=AB; word=high\",\n        \"width\": 2\n      },\n      \"after\": {\n        \"name\": \"flow\",\n        \"address\": 4,\n        \"type\": \"float32\",\n        \"access\": \"ro\",\n        \"unit\": \"L/min\",\n        \"description\": \"scale=1; byte=AB; word=low\",\n        \"width\": 2\n      },\n      \"changes\": [\n        \"description: scale=1; byte=AB; word=high -> scale=1; byte=AB; word=low\"\n      ]\n    }\n  ],\n  \"unchanged\": 1\n}\n",
+    "stderr": ""
+  }
+}

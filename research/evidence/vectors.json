@@ -1,0 +1,222 @@
+{
+  "result": "PASS",
+  "comparisons": 36,
+  "values": [
+    {
+      "consumer": "hmi_temperature",
+      "case": "nominal",
+      "phase": "before",
+      "value": 24.5
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "nominal",
+      "phase": "current",
+      "value": 62.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "nominal",
+      "phase": "proposal",
+      "value": 24.5
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "low",
+      "phase": "before",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "low",
+      "phase": "current",
+      "value": 50.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "low",
+      "phase": "proposal",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "high",
+      "phase": "before",
+      "value": 40.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "high",
+      "phase": "current",
+      "value": 80.0
+    },
+    {
+      "consumer": "hmi_temperature",
+      "case": "high",
+      "phase": "proposal",
+      "value": 40.0
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "nominal",
+      "phase": "before",
+      "value": 3.2
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "nominal",
+      "phase": "current",
+      "value": 0.32
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "nominal",
+      "phase": "proposal",
+      "value": 3.2
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "low",
+      "phase": "before",
+      "value": 1.0
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "low",
+      "phase": "current",
+      "value": 0.1
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "low",
+      "phase": "proposal",
+      "value": 1.0
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "high",
+      "phase": "before",
+      "value": 7.5
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "high",
+      "phase": "current",
+      "value": 0.75
+    },
+    {
+      "consumer": "hmi_pressure",
+      "case": "high",
+      "phase": "proposal",
+      "value": 7.5
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "nominal",
+      "phase": "before",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "nominal",
+      "phase": "current",
+      "value": 2.336244799722335e-41
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "nominal",
+      "phase": "proposal",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "low",
+      "phase": "before",
+      "value": 2.5
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "low",
+      "phase": "current",
+      "value": 2.3003715590356197e-41
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "low",
+      "phase": "proposal",
+      "value": 2.5
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "high",
+      "phase": "before",
+      "value": 20.0
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "high",
+      "phase": "current",
+      "value": 2.3541814200656927e-41
+    },
+    {
+      "consumer": "hmi_flow",
+      "case": "high",
+      "phase": "proposal",
+      "value": 20.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "nominal",
+      "phase": "before",
+      "value": 68.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "nominal",
+      "phase": "current",
+      "value": 68.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "nominal",
+      "phase": "proposal",
+      "value": 68.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "low",
+      "phase": "before",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "low",
+      "phase": "current",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "low",
+      "phase": "proposal",
+      "value": 10.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "high",
+      "phase": "before",
+      "value": 90.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "high",
+      "phase": "current",
+      "value": 90.0
+    },
+    {
+      "consumer": "hmi_level",
+      "case": "high",
+      "phase": "proposal",
+      "value": 90.0
+    }
+  ]
+}

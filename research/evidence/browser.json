@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "browser": "Chrome",
+  "checks": 16,
+  "errors": [],
+  "requests": 6,
+  "mobile": {
+    "scroll": 390,
+    "view": 390
+  },
+  "url": "https://kangdongwon134001.github.io/regireplay-workbench/",
+  "date": "2026-12-20",
+  "note": "공개 사이트 Chrome 자동 시험 결과"
+}

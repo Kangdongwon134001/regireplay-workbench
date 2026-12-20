@@ -1,0 +1,70 @@
+{
+  "assumptions": {
+    "hourly_rate": 30000,
+    "fee_rate": 0.033,
+    "monthly_fixed": 250000,
+    "initial": 3600000,
+    "monthly_hours": 80,
+    "maintenance_hours": 6
+  },
+  "scenarios": [
+    {
+      "name": "stress",
+      "price": 149000,
+      "delivery_hours": 5,
+      "sales_hours": 2,
+      "variable": 10000,
+      "fee": 4917,
+      "labor": 210000,
+      "contribution": -75917,
+      "capacity": 10,
+      "break_even_jobs": null,
+      "profit_at_8": -857336,
+      "simple_payback_months_at_8": null
+    },
+    {
+      "name": "base",
+      "price": 199000,
+      "delivery_hours": 3,
+      "sales_hours": 1,
+      "variable": 5000,
+      "fee": 6567,
+      "labor": 120000,
+      "contribution": 67433,
+      "capacity": 18,
+      "break_even_jobs": 4,
+      "profit_at_8": 289464,
+      "simple_payback_months_at_8": 12.44
+    },
+    {
+      "name": "optimistic",
+      "price": 249000,
+      "delivery_hours": 2,
+      "sales_hours": 0.5,
+      "variable": 5000,
+      "fee": 8217,
+      "labor": 75000,
+      "contribution": 160783,
+      "capacity": 29,
+      "break_even_jobs": 2,
+      "profit_at_8": 1036264,
+      "simple_payback_months_at_8": 3.47
+    }
+  ],
+  "buyers": [
+    {
+      "points": 50,
+      "manual_hours": 5.0,
+      "saved_hours": 3.5,
+      "value": 105000,
+      "net": -94000
+    },
+    {
+      "points": 100,
+      "manual_hours": 10.0,
+      "saved_hours": 8.5,
+      "value": 255000,
+      "net": 56000
+    }
+  ]
+}
