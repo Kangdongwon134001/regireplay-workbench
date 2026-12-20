@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const E = globalThis.RegiEngine, $ = s => document.querySelector(s);
+  const E = globalThis.RegiEngine, C = globalThis.RegiCsv, $ = s => document.querySelector(s);
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icons = {
     replay:'<path d="M4 12h4l2-6 4 12 2-6h4"/>',
@@ -76,8 +76,8 @@
   }
   function renderData() {
     if (!draft) draft=JSON.stringify(data,null,2);
-    return head('INPUT DATA','입력 자료','JSON 파일을 열거나 내용을 편집해 새 검토를 실행하세요.',button('sample','샘플 파일 저장','export'))+
-      `<section class="panel"><div class="panel-head"><h2>검토 자료 편집</h2><label class="btn file-label">${icon('upload')}파일 열기<input type="file" id="file-input" accept=".json,application/json"></label></div><div class="panel-body"><div class="callout"><strong>입력 형식</strong><p>version, title, baseline, candidate, consumers를 사용합니다. 샘플 파일에서 주소표와 워드 값의 구조를 확인할 수 있습니다.</p></div><label class="field" for="editor">자료 JSON<textarea id="editor" class="editor" spellcheck="false">${esc(draft)}</textarea></label><p id="input-error" class="error" role="alert"></p><div class="actions">${button('load','자료 적용','check',true)}${button('reset-sample','샘플로 복원','reset')}</div></div></section>`;
+    return head('INPUT DATA','입력 자료','JSON 또는 레지리플레이 CSV를 열고 검토 자료를 편집하세요.',button('sample','JSON 샘플','export')+button('sample-csv','CSV 샘플','export'))+
+      `<section class="panel"><div class="panel-head"><h2>검토 자료 편집</h2><label class="btn file-label">${icon('upload')}파일 열기<input type="file" id="file-input" accept=".json,.csv,application/json,text/csv"></label></div><div class="panel-body"><div class="callout"><strong>입력 형식</strong><p>CSV 샘플은 표 계산 프로그램에서 편집할 수 있습니다. CSV를 열면 JSON으로 변환해 표시합니다. 주소표, 워드 값과 조건별 기대값을 확인하세요.</p></div><label class="field" for="editor">자료 JSON<textarea id="editor" class="editor" spellcheck="false">${esc(draft)}</textarea></label><p id="input-error" class="error" role="alert"></p><div class="actions">${button('load','자료 적용','check',true)}${button('reset-sample','샘플로 복원','reset')}</div></div></section>`;
   }
   function renderExport(r) {
     return head('EXPORT REVIEW','검증 내보내기','현재 재생 상태와 항목별 근거를 파일로 저장합니다.')+
@@ -99,6 +99,7 @@
       case 'toggle': if(row.canApply){if(applied.has(row.id))applied.delete(row.id);else applied.add(row.id);render();toast('선택 항목을 다시 재생했습니다.');}break;
       case 'all': if(applied.size){applied.clear();toast('기존 설정으로 되돌렸습니다.');}else{r.rows.filter(x=>x.canApply).forEach(x=>applied.add(x.id));toast('가능한 수정안을 재생했습니다.');}render();break;
       case 'sample': download('regireplay-sample.json',JSON.stringify(globalThis.REGI_SAMPLE,null,2),'application/json');break;
+      case 'sample-csv': download('regireplay-sample.csv',C.toCsv(globalThis.REGI_SAMPLE),'text/csv;charset=utf-8');break;
       case 'reset-sample': data=E.clone(globalThis.REGI_SAMPLE);applied.clear();selected=0;sample=true;draft=JSON.stringify(data,null,2);render();toast('샘플로 복원했습니다.');break;
       case 'load': try{const d=JSON.parse($('#editor').value);E.validate(d);data=d;applied.clear();selected=0;sample=false;draft=JSON.stringify(d,null,2);page='replay';render();toast('자료를 적용했습니다.');}catch(err){$('#input-error').textContent=err.message;}break;
       case 'json': download('regireplay-review.json',JSON.stringify({version:1,source:sample?'synthetic':'imported',title:data.title,generatedAt:new Date().toISOString(),...r},null,2),'application/json');break;
@@ -109,7 +110,7 @@
   document.addEventListener('change',async e=>{
     if(e.target.id!=='file-input'||!e.target.files[0])return;
     const f=e.target.files[0]; if(f.size>2_000_000){$('#input-error').textContent='2MB 이하 파일을 선택하세요.';return;}
-    try{draft=await f.text();$('#editor').value=draft;$('#input-error').textContent='';toast('파일을 열었습니다. 자료 적용을 눌러 검토하세요.');}catch{ $('#input-error').textContent='파일을 읽지 못했습니다.'; }
+    try{const text=await f.text();draft=/\.csv$/i.test(f.name)?JSON.stringify(C.fromCsv(text),null,2):text;$('#editor').value=draft;$('#input-error').textContent='';toast('파일을 열었습니다. 자료 적용을 눌러 검토하세요.');}catch(err){ $('#input-error').textContent=err.message||'파일을 읽지 못했습니다.'; }
   });
   render();
 })();
