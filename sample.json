@@ -215,5 +215,145 @@
       "expected": 68,
       "tolerance": 0.001
     }
+  ],
+  "cases": [
+    {
+      "id": "low",
+      "label": "저부하",
+      "baselineWords": [
+        {
+          "table": "holding",
+          "address": 0,
+          "value": 100
+        },
+        {
+          "table": "holding",
+          "address": 2,
+          "value": 100
+        },
+        {
+          "table": "holding",
+          "address": 4,
+          "value": 16416
+        },
+        {
+          "table": "holding",
+          "address": 5,
+          "value": 0
+        },
+        {
+          "table": "holding",
+          "address": 6,
+          "value": 100
+        }
+      ],
+      "candidateWords": [
+        {
+          "table": "holding",
+          "address": 0,
+          "value": 500
+        },
+        {
+          "table": "holding",
+          "address": 2,
+          "value": 10
+        },
+        {
+          "table": "holding",
+          "address": 4,
+          "value": 0
+        },
+        {
+          "table": "holding",
+          "address": 5,
+          "value": 16416
+        },
+        {
+          "table": "holding",
+          "address": 6,
+          "value": 100
+        },
+        {
+          "table": "holding",
+          "address": 10,
+          "value": 100
+        }
+      ],
+      "expected": {
+        "hmi_temperature": 10,
+        "hmi_pressure": 1,
+        "hmi_flow": 2.5,
+        "hmi_level": 10
+      }
+    },
+    {
+      "id": "high",
+      "label": "고부하",
+      "baselineWords": [
+        {
+          "table": "holding",
+          "address": 0,
+          "value": 400
+        },
+        {
+          "table": "holding",
+          "address": 2,
+          "value": 750
+        },
+        {
+          "table": "holding",
+          "address": 4,
+          "value": 16800
+        },
+        {
+          "table": "holding",
+          "address": 5,
+          "value": 0
+        },
+        {
+          "table": "holding",
+          "address": 6,
+          "value": 900
+        }
+      ],
+      "candidateWords": [
+        {
+          "table": "holding",
+          "address": 0,
+          "value": 800
+        },
+        {
+          "table": "holding",
+          "address": 2,
+          "value": 75
+        },
+        {
+          "table": "holding",
+          "address": 4,
+          "value": 0
+        },
+        {
+          "table": "holding",
+          "address": 5,
+          "value": 16800
+        },
+        {
+          "table": "holding",
+          "address": 6,
+          "value": 900
+        },
+        {
+          "table": "holding",
+          "address": 10,
+          "value": 400
+        }
+      ],
+      "expected": {
+        "hmi_temperature": 40,
+        "hmi_pressure": 7.5,
+        "hmi_flow": 20,
+        "hmi_level": 90
+      }
+    }
   ]
 }

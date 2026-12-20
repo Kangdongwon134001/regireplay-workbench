@@ -31,6 +31,8 @@ test('기준 설정이 주소표와 다르면 수정안 적용을 막는다',()=
 });
 test('우연히 같은 값이어도 바뀐 연결은 확인 대상으로 남긴다',()=>{
   const d=fresh();d.candidate.words.find(x=>x.address===0).value=245;
+  d.cases[0].candidateWords.find(x=>x.address===0).value=100;
+  d.cases[1].candidateWords.find(x=>x.address===0).value=400;
   const x=E.compare(d).rows[0];assert.equal(x.current.value,24.5);assert.equal(x.current.status,'review');
 });
 test('누락 워드와 잘못된 기대값을 통과시키지 않는다',()=>{
@@ -67,4 +69,21 @@ test('부정확한 배율·오차·자료형을 거부한다',()=>{
   for(const [field,value] of [['scale',0],['tolerance',-1],['type','unknown']]){
     const d=fresh();d.consumers[0][field]=value;assert.throws(()=>E.validate(d));
   }
+});
+
+test('세 조건의 수정안이 각각 기대 범위에 들어온다',()=>{
+  const r=E.compare(fresh(),sample.consumers.map(x=>x.id));
+  assert.equal(r.rows[0].cases.length,3);
+  assert.ok(r.rows.every(x=>x.cases.every(c=>c.proposal.status==='pass'&&c.result.status==='pass')));
+});
+
+test('기본 조건이 맞아도 다른 조건이 틀리면 수정안을 막는다',()=>{
+  const d=fresh();d.cases[1].candidateWords.find(x=>x.address===10).value=200;
+  const x=E.compare(d,['hmi_temperature']).rows[0];
+  assert.equal(x.cases[0].proposal.status,'pass');assert.equal(x.proposal.status,'fail');assert.equal(x.canApply,false);assert.equal(x.applied,false);
+});
+
+test('조건별 기대값 누락과 중복 조건을 거부한다',()=>{
+  const d=fresh();delete d.cases[0].expected.hmi_flow;assert.throws(()=>E.validate(d),/기대값/);
+  const e=fresh();e.cases[1].id=e.cases[0].id;assert.throws(()=>E.validate(e),/조건 ID/);
 });

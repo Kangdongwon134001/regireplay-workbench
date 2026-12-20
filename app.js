@@ -55,6 +55,7 @@
       <div><dt>기존 주소</dt><dd class="mono">${esc(row.config.table==='holding'?'HR':'IR')} ${row.config.address}</dd></div>
       <div><dt>후보 주소</dt><dd class="mono">${p?`${p.table==='holding'?'HR':'IR'} ${p.address}`:'—'}</dd></div>
       <div><dt>후보 해석값</dt><dd>${p?value(row.proposal.value,row.unit):'—'}</dd></div></dl>
+      <details class="case-details" open><summary>조건별 재생 · ${row.cases.length}개</summary><div class="case-list">${row.cases.map(c=>`<div class="case-row"><strong>${esc(c.label)}</strong><span>기대 ${value(c.expected,row.unit)}</span><span>현재 ${value(c.current.value,row.unit)} ${tag(c.current.status)}</span><span>수정안 ${value(c.proposal.value,row.unit)} ${tag(c.proposal.status)}</span></div>`).join('')}</div></details>
       <div class="callout ${row.canApply?'':'warn'}"><strong>${row.applied?'수정안을 재생 중':row.canApply?'수정안 재생 가능':'수동 확인 필요'}</strong><p>${row.canApply?'후보 주소표의 설정으로 기대값을 다시 확인할 수 있습니다.':esc(row.proposal.reason||row.before.reason)}</p></div>
       ${button('toggle',row.applied?'기존 설정으로 되돌리기':'수정안으로 재생',row.applied?'reset':'play',true,`class="unused" ${row.canApply?'':'disabled'}` ).replace(' class="unused"','')}
       <p class="footnote">재생은 입력 자료 안에서만 실행됩니다. 설비에는 연결하지 않습니다.</p></div></section>`;
@@ -63,10 +64,10 @@
     const row=r.rows[selected]||r.rows[0];
     const bad=r.rows.filter(x=>x.result.status!=='pass').length;
     return head('REPLAY WORKSPACE','설비 연동 재생','주소표 변경 뒤 화면이 읽는 값을 확인하고 수정안을 비교합니다.',button('all',applied.size?'수정안 초기화':'가능한 수정안 재생',applied.size?'reset':'play',true))+
-      `<div class="project-line" style="margin:-6px 0 16px"><span class="tag ${sample?'sample':''}">${sample?'교육용 합성 자료':'가져온 자료'}</span><strong>${esc(data.title)}</strong><span>· 단일 장치 스냅샷</span></div>
+      `<div class="project-line" style="margin:-6px 0 16px"><span class="tag ${sample?'sample':''}">${sample?'교육용 합성 자료':'가져온 자료'}</span><strong>${esc(data.title)}</strong><span>· 단일 장치 · ${r.rows[0].cases.length}개 조건</span></div>
       <div class="metrics">${metric('화면 연결',r.rows.length,'nodes')}${metric('검토 대상',bad,'alert',bad?'bad':'good')}${metric('일치',r.rows.length-bad,'check','good')}</div>
       <div class="workgrid"><div class="stack"><section class="panel"><div class="panel-head"><div><h2>신호 흐름</h2><p>목록에서 항목을 선택해 재생 결과를 확인하세요.</p></div><span class="tag">${row.applied?'수정안':'기존 설정'}</span></div>${trace(row)}</section>
-      <section class="panel"><div class="panel-head"><div><h2>화면 연결 목록</h2><p>후보 자료를 각 화면 설정으로 읽은 결과</p></div><span class="tag">${r.rows.length}개</span></div><div class="table-wrap"><table><thead><tr><th>화면 항목</th><th>기대값</th><th>재생값</th><th>상태</th></tr></thead><tbody>
+      <section class="panel"><div class="panel-head"><div><h2>화면 연결 목록</h2><p>기본 조건의 값과 전체 조건의 판정</p></div><span class="tag">${r.rows.length}개</span></div><div class="table-wrap"><table><thead><tr><th>화면 항목</th><th>기대값</th><th>재생값</th><th>상태</th></tr></thead><tbody>
       ${r.rows.map((x,i)=>`<tr class="data-row ${i===selected?'selected':''}"><td><button class="row-btn ${i===selected?'selected':''}" data-select="${i}" aria-pressed="${i===selected}">${esc(x.label)}</button></td><td>${value(x.expected,x.unit)}</td><td>${value(x.result.value,x.unit)}</td><td>${tag(x.result.status)}</td></tr>`).join('')}</tbody></table></div></section></div>${detail(row)}</div>`;
   }
   function renderMaps(r) {
@@ -101,7 +102,7 @@
       case 'reset-sample': data=E.clone(globalThis.REGI_SAMPLE);applied.clear();selected=0;sample=true;draft=JSON.stringify(data,null,2);render();toast('샘플로 복원했습니다.');break;
       case 'load': try{const d=JSON.parse($('#editor').value);E.validate(d);data=d;applied.clear();selected=0;sample=false;draft=JSON.stringify(d,null,2);page='replay';render();toast('자료를 적용했습니다.');}catch(err){$('#input-error').textContent=err.message;}break;
       case 'json': download('regireplay-review.json',JSON.stringify({version:1,source:sample?'synthetic':'imported',title:data.title,generatedAt:new Date().toISOString(),...r},null,2),'application/json');break;
-      case 'csv': {const safe=x=>{let s=String(x??'');if(/^[\s]*[=+@\-\t\r]/.test(s)&&typeof x!=='number')s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const lines=[['항목','기대값','기준값','재생값','단위','상태','수정안 적용'],...r.rows.map(x=>[x.label,x.expected,x.before.value??'',x.result.value??'',x.unit,status[x.result.status],x.applied?'예':'아니요'])];download('regireplay-review.csv','\ufeff'+lines.map(x=>x.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');break;}
+      case 'csv': {const safe=x=>{let s=String(x??'');if(/^[\s]*[=+@\-\t\r]/.test(s)&&typeof x!=='number')s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const lines=[['항목','조건','기대값','기준값','재생값','단위','상태','수정안 적용'],...r.rows.flatMap(x=>x.cases.map(c=>[x.label,c.label,c.expected,c.before.value??'',c.result.value??'',x.unit,status[c.result.status],x.applied?'예':'아니요']))];download('regireplay-review.csv','\ufeff'+lines.map(x=>x.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');break;}
     }
   });
   document.addEventListener('input',e=>{if(e.target.id==='editor')draft=e.target.value;});
