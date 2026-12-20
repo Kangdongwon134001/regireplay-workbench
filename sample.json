@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "title": "설비 A · 화면 연동 검토",
+  "baseline": {
+    "points": [
+      {
+        "id": "temperature",
+        "table": "holding",
+        "address": 0,
+        "type": "i16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "°C"
+      },
+      {
+        "id": "pressure",
+        "table": "holding",
+        "address": 2,
+        "type": "u16",
+        "scale": 0.01,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "bar"
+      },
+      {
+        "id": "flow",
+        "table": "holding",
+        "address": 4,
+        "type": "f32",
+        "scale": 1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "L/min"
+      },
+      {
+        "id": "level",
+        "table": "holding",
+        "address": 6,
+        "type": "u16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "%"
+      }
+    ],
+    "words": [
+      {
+        "table": "holding",
+        "address": 0,
+        "value": 245
+      },
+      {
+        "table": "holding",
+        "address": 2,
+        "value": 320
+      },
+      {
+        "table": "holding",
+        "address": 4,
+        "value": 16672
+      },
+      {
+        "table": "holding",
+        "address": 5,
+        "value": 0
+      },
+      {
+        "table": "holding",
+        "address": 6,
+        "value": 680
+      }
+    ]
+  },
+  "candidate": {
+    "points": [
+      {
+        "id": "humidity",
+        "table": "holding",
+        "address": 0,
+        "type": "u16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "%"
+      },
+      {
+        "id": "temperature",
+        "table": "holding",
+        "address": 10,
+        "type": "i16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "°C"
+      },
+      {
+        "id": "pressure",
+        "table": "holding",
+        "address": 2,
+        "type": "u16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "bar"
+      },
+      {
+        "id": "flow",
+        "table": "holding",
+        "address": 4,
+        "type": "f32",
+        "scale": 1,
+        "byteOrder": "AB",
+        "wordOrder": "low",
+        "unit": "L/min"
+      },
+      {
+        "id": "level",
+        "table": "holding",
+        "address": 6,
+        "type": "u16",
+        "scale": 0.1,
+        "byteOrder": "AB",
+        "wordOrder": "high",
+        "unit": "%"
+      }
+    ],
+    "words": [
+      {
+        "table": "holding",
+        "address": 0,
+        "value": 620
+      },
+      {
+        "table": "holding",
+        "address": 2,
+        "value": 32
+      },
+      {
+        "table": "holding",
+        "address": 4,
+        "value": 0
+      },
+      {
+        "table": "holding",
+        "address": 5,
+        "value": 16672
+      },
+      {
+        "table": "holding",
+        "address": 6,
+        "value": 680
+      },
+      {
+        "table": "holding",
+        "address": 10,
+        "value": 245
+      }
+    ]
+  },
+  "consumers": [
+    {
+      "id": "hmi_temperature",
+      "table": "holding",
+      "address": 0,
+      "type": "i16",
+      "scale": 0.1,
+      "byteOrder": "AB",
+      "wordOrder": "high",
+      "unit": "°C",
+      "pointId": "temperature",
+      "label": "온도 표시",
+      "expected": 24.5,
+      "tolerance": 0.001
+    },
+    {
+      "id": "hmi_pressure",
+      "table": "holding",
+      "address": 2,
+      "type": "u16",
+      "scale": 0.01,
+      "byteOrder": "AB",
+      "wordOrder": "high",
+      "unit": "bar",
+      "pointId": "pressure",
+      "label": "압력 표시",
+      "expected": 3.2,
+      "tolerance": 0.001
+    },
+    {
+      "id": "hmi_flow",
+      "table": "holding",
+      "address": 4,
+      "type": "f32",
+      "scale": 1,
+      "byteOrder": "AB",
+      "wordOrder": "high",
+      "unit": "L/min",
+      "pointId": "flow",
+      "label": "유량 표시",
+      "expected": 10,
+      "tolerance": 0.001
+    },
+    {
+      "id": "hmi_level",
+      "table": "holding",
+      "address": 6,
+      "type": "u16",
+      "scale": 0.1,
+      "byteOrder": "AB",
+      "wordOrder": "high",
+      "unit": "%",
+      "pointId": "level",
+      "label": "수위 표시",
+      "expected": 68,
+      "tolerance": 0.001
+    }
+  ]
+}
